@@ -1,0 +1,77 @@
+<!-- {% load static %} -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Student</title>
+    <!-- Tailwind CSS -->
+    <!-- <link rel="stylesheet" href="{% static 'css/output.css' %}"> -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center">
+    <div class="bg-white p-10 rounded-2xl shadow-2xl w-full max-w-xl">
+        <h1 class="text-3xl font-extrabold mb-8 text-center text-gray-800 tracking-wide">
+            Add Student
+        </h1>
+
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">{{ student_form.name.label }}</label>
+                {{ student_form.name }}
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">{{ student_form.email.label }}</label>
+                {{ student_form.email }}
+            </div>
+
+            <!-- Phone -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">{{ student_form.phn_num.label }}</label>
+                {{ student_form.phn_num }}
+            </div>
+
+            <!-- Date of Birth -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">{{ profile_form.date_of_birth.label }}</label>
+                {{ profile_form.date_of_birth }}
+            </div>
+
+            <!-- Home Address -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">{{ profile_form.home_address.label }}</label>
+                {{ profile_form.home_address }}
+            </div>
+
+            <!-- Course Dropdown -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">{{ student_form.course.label }}</label>
+                {{ student_form.course }}
+            </div>
+
+            <!-- Clubs Multi-select -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">{{ student_form.clubs.label }}</label>
+                {{ student_form.clubs }}
+            </div>
+
+            <!-- Photo Upload -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">{{ profile_form.photo.label }}</label>
+                {{ profile_form.photo }}
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center">
+                <button type="submit" class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold shadow-md hover:bg-blue-700 hover:shadow-lg transition transform hover:-translate-y-1">
+                    Add Student
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

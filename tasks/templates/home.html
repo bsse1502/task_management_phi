@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Enrollment Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6 font-sans">
+
+  <h2 class="text-center text-2xl font-bold mb-6">Student Enrollment Form</h2>
+
+  <form action="/submit-enrollment/" method="POST" 
+        class="bg-white p-6 rounded-lg shadow-lg max-w-lg mx-auto">
+
+    <!-- Full Name -->
+    <label for="name" class="block font-medium text-gray-700">Full Name:</label>
+    <input type="text" id="name" name="name" required
+           class="w-full px-4 py-2 border rounded-md mt-2 mb-4 focus:ring-2 focus:ring-green-400 focus:outline-none">
+
+    <!-- DOB -->
+    <label for="dob" class="block font-medium text-gray-700">Date of Birth:</label>
+    <input type="date" id="dob" name="dob" required
+           class="w-full px-4 py-2 border rounded-md mt-2 mb-4 focus:ring-2 focus:ring-green-400 focus:outline-none">
+
+    <!-- Gender -->
+    <label for="gender" class="block font-medium text-gray-700">Gender:</label>
+    <select id="gender" name="gender" required
+            class="w-full px-4 py-2 border rounded-md mt-2 mb-4 focus:ring-2 focus:ring-green-400 focus:outline-none">
+      <option value="">--Select--</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <!-- Email -->
+    <label for="email" class="block font-medium text-gray-700">Email Address:</label>
+    <input type="email" id="email" name="email" required
+           class="w-full px-4 py-2 border rounded-md mt-2 mb-4 focus:ring-2 focus:ring-green-400 focus:outline-none">
+
+    <!-- Phone -->
+    <label for="phone" class="block font-medium text-gray-700">Phone Number:</label>
+    <input type="tel" id="phone" name="phone" required
+           class="w-full px-4 py-2 border rounded-md mt-2 mb-4 focus:ring-2 focus:ring-green-400 focus:outline-none">
+
+    <!-- Course -->
+    <label for="course" class="block font-medium text-gray-700">Course Interested In:</label>
+    <select id="course" name="course" required
+            class="w-full px-4 py-2 border rounded-md mt-2 mb-4 focus:ring-2 focus:ring-green-400 focus:outline-none">
+      <option value="">--Select Course--</option>
+      <option value="Computer Science">Computer Science</option>
+      <option value="Business Administration">Business Administration</option>
+      <option value="English Literature">English Literature</option>
+      <option value="Engineering">Engineering</option>
+    </select>
+
+    <!-- Address -->
+    <label for="address" class="block font-medium text-gray-700">Home Address:</label>
+    <textarea id="address" name="address" rows="4" required
+              class="w-full px-4 py-2 border rounded-md mt-2 mb-6 focus:ring-2 focus:ring-green-400 focus:outline-none"></textarea>
+
+    <!-- Button -->
+    <button type="submit"
+            class="w-full bg-green-600 text-white py-3 rounded-md hover:bg-green-700 transition">
+      Enroll Now
+    </button>
+  </form>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manager Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md">
+      <div class="p-6 text-xl font-bold text-indigo-600">Manager Panel</div>
+      <nav class="mt-4">
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Dashboard</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Team Members</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Tasks</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Reports</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Messages</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+      <h1 class="text-3xl font-bold mb-6">Welcome, Manager</h1>
+
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="bg-white p-6 rounded shadow">
+          <h2 class="text-lg font-semibold text-gray-700">Total Team Members</h2>
+          <p class="text-3xl text-indigo-600 mt-2">8</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+          <h2 class="text-lg font-semibold text-gray-700">Tasks In Progress</h2>
+          <p class="text-3xl text-yellow-500 mt-2">14</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+          <h2 class="text-lg font-semibold text-gray-700">Completed Tasks</h2>
+          <p class="text-3xl text-green-600 mt-2">32</p>
+        </div>
+      </div>
+
+      <!-- Team Overview -->
+      <div class="bg-white p-6 rounded shadow mb-10">
+        <h2 class="text-xl font-bold mb-4">Team Overview</h2>
+        <table class="w-full table-auto">
+          <thead>
+            <tr class="bg-gray-200 text-left">
+              <th class="px-4 py-2">Name</th>
+              <th class="px-4 py-2">Role</th>
+              <th class="px-4 py-2">Active Tasks</th>
+              <th class="px-4 py-2">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b">
+              <td class="px-4 py-2">Alice</td>
+              <td class="px-4 py-2">Frontend Dev</td>
+              <td class="px-4 py-2">3</td>
+              <td class="px-4 py-2 text-green-600">On Track</td>
+            </tr>
+            <tr class="border-b">
+              <td class="px-4 py-2">Bob</td>
+              <td class="px-4 py-2">Backend Dev</td>
+              <td class="px-4 py-2">5</td>
+              <td class="px-4 py-2 text-yellow-500">Delayed</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2">Charlie</td>
+              <td class="px-4 py-2">QA</td>
+              <td class="px-4 py-2">2</td>
+              <td class="px-4 py-2 text-green-600">On Track</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Notifications -->
+      <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-xl font-bold mb-4">Recent Notifications</h2>
+        <ul class="space-y-2 text-gray-600">
+          <li>📢 Task "API Integration" marked as completed by Bob</li>
+          <li>📢 New task assigned to Alice: "UI Testing"</li>
+          <li>📢 Charlie submitted bug report for "Login Module"</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Member Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md">
+      <div class="p-6 text-xl font-bold text-purple-600">My Workspace</div>
+      <nav class="mt-4">
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Dashboard</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">My Tasks</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Messages</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Profile</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+      <h1 class="text-3xl font-bold mb-6">Welcome, {{ user.username }}</h1>
+
+      <!-- Task Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="bg-white p-6 rounded shadow">
+          <h2 class="text-lg font-semibold text-gray-700">Total Tasks</h2>
+          <p class="text-3xl text-purple-600 mt-2">{{ total_tasks }}</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+          <h2 class="text-lg font-semibold text-gray-700">In Progress</h2>
+          <p class="text-3xl text-yellow-500 mt-2">{{ in_progress }}</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+          <h2 class="text-lg font-semibold text-gray-700">Completed</h2>
+          <p class="text-3xl text-green-600 mt-2">{{ completed }}</p>
+        </div>
+      </div>
+
+      <!-- My Tasks -->
+      <div class="bg-white p-6 rounded shadow mb-10">
+        <h2 class="text-xl font-bold mb-4">My Tasks</h2>
+        <ul class="space-y-4">
+          {% for task in tasks %}
+          <li class="border p-4 rounded hover:bg-gray-50">
+            <div class="flex justify-between items-center">
+              <div>
+                <h3 class="text-lg font-semibold">{{ task.title }}</h3>
+                <p class="text-sm text-gray-600">Due: {{ task.due_date }}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-white text-sm
+                {% if task.status == 'completed' %} bg-green-500
+                {% elif task.status == 'in_progress' %} bg-yellow-500
+                {% else %} bg-red-500 {% endif %}">
+                {{ task.status|title }}
+              </span>
+            </div>
+          </li>
+          {% empty %}
+          <li class="text-gray-500">No tasks assigned yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Notifications -->
+      <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-xl font-bold mb-4">Notifications</h2>
+        <ul class="space-y-2 text-gray-600">
+          <li>📢 You have a new task: "Update Documentation"</li>
+          <li>📢 Task "Bug Fixing" deadline extended to 10 Sept</li>
+          <li>📢 Manager commented on "UI Review"</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+
+  <!-- Sidebar -->
+  <div class="flex min-h-screen">
+    <aside class="w-64 bg-white shadow-md">
+      <div class="p-6 text-xl font-bold text-blue-600">Admin Panel</div>
+      <nav class="mt-4">
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Dashboard</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Users</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Tasks</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Reports</a>
+        <a href="#" class="block px-6 py-2 text-gray-700 hover:bg-gray-200">Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+      <h1 class="text-3xl font-bold mb-6">Welcome, Admin</h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded shadow">
+          <h2 class="text-lg font-semibold text-gray-700">Total Users</h2>
+          <p class="text-3xl text-blue-600 mt-2">120</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+          <h2 class="text-lg font-semibold text-gray-700">Active Tasks</h2>
+          <p class="text-3xl text-green-600 mt-2">85</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+          <h2 class="text-lg font-semibold text-gray-700">Pending Approvals</h2>
+          <p class="text-3xl text-red-600 mt-2">5</p>
+        </div>
+      </div>
+
+      <div class="mt-10 bg-white p-6 rounded shadow">
+        <h2 class="text-xl font-bold mb-4">Recent Activity</h2>
+        <ul class="space-y-2">
+          <li class="text-gray-600">✅ New user registered: <strong>Rahim</strong></li>
+          <li class="text-gray-600">📝 Task updated: <strong>Design Homepage</strong></li>
+          <li class="text-gray-600">🚫 User deactivated: <strong>Karim</strong></li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
